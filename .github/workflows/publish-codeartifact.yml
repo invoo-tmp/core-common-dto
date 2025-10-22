@@ -1,0 +1,91 @@
+name: Publish to AWS CodeArtifact
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Get CodeArtifact authorization token
+        run: |
+          export CODEARTIFACT_AUTH_TOKEN=$(aws codeartifact get-authorization-token \
+            --domain ${{ secrets.AWS_CODEARTIFACT_DOMAIN }} \
+            --domain-owner $(aws sts get-caller-identity --query Account --output text) \
+            --query authorizationToken \
+            --output text \
+            --region ${{ secrets.AWS_REGION }})
+          echo "CODEARTIFACT_AUTH_TOKEN=$CODEARTIFACT_AUTH_TOKEN" >> $GITHUB_ENV
+
+      - name: Get CodeArtifact repository URL
+        run: |
+          export CODEARTIFACT_REPOSITORY_URL=$(aws codeartifact get-repository-endpoint \
+            --domain ${{ secrets.AWS_CODEARTIFACT_DOMAIN }} \
+            --repository ${{ secrets.AWS_CODEARTIFACT_REPOSITORY }} \
+            --format maven \
+            --region ${{ secrets.AWS_REGION }} \
+            --query repositoryEndpoint \
+            --output text)
+          echo "CODEARTIFACT_REPOSITORY_URL=$CODEARTIFACT_REPOSITORY_URL" >> $GITHUB_ENV
+
+      - name: Determine version
+        id: version
+        run: |
+          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            VERSION=${GITHUB_REF#refs/tags/v}
+            echo "VERSION=$VERSION" >> $GITHUB_ENV
+            echo "Building release version: $VERSION"
+          else
+            VERSION="0.0.1-SNAPSHOT"
+            echo "VERSION=$VERSION" >> $GITHUB_ENV
+            echo "Building snapshot version: $VERSION"
+          fi
+
+      - name: Build library
+        run: ./gradlew clean build -x test
+
+      - name: Run tests
+        run: ./gradlew test
+
+      - name: Publish to CodeArtifact
+        run: ./gradlew publish
+        env:
+          CODEARTIFACT_AUTH_TOKEN: ${{ env.CODEARTIFACT_AUTH_TOKEN }}
+          CODEARTIFACT_REPOSITORY_URL: ${{ env.CODEARTIFACT_REPOSITORY_URL }}
+          VERSION: ${{ env.VERSION }}
+
+      - name: Publish summary
+        run: |
+          echo "### Published to CodeArtifact" >> $GITHUB_STEP_SUMMARY
+          echo "- **Artifact**: cpay-common-dto" >> $GITHUB_STEP_SUMMARY
+          echo "- **Version**: ${{ env.VERSION }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Repository**: ${{ secrets.AWS_CODEARTIFACT_REPOSITORY }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Domain**: ${{ secrets.AWS_CODEARTIFACT_DOMAIN }}" >> $GITHUB_STEP_SUMMARY
