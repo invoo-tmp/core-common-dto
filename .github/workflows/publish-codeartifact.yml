@@ -64,7 +64,7 @@ jobs:
             echo "VERSION=$VERSION" >> $GITHUB_ENV
             echo "Building release version: $VERSION"
           else
-            VERSION="0.0.1-SNAPSHOT"
+            VERSION="0.0.2-SNAPSHOT"
             echo "VERSION=$VERSION" >> $GITHUB_ENV
             echo "Building snapshot version: $VERSION"
           fi
