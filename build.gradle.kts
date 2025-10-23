@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "com.example.cpay"
-version = System.getenv("VERSION") ?: "0.0.1-SNAPSHOT"
+version = System.getenv("VERSION") ?: "0.0.2-SNAPSHOT"
 
 java {
     toolchain {
