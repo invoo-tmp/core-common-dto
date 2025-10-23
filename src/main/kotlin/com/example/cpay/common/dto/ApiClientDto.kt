@@ -1,6 +1,6 @@
 package com.example.cpay.common.dto
 
-import com.example.cpay.model.auth.ApiClient
+// ENTITY_MAPPER: import com.example.cpay.model.auth.ApiClient
 import com.fasterxml.jackson.annotation.JsonInclude
 import java.time.ZonedDateTime
 
@@ -53,28 +53,7 @@ object ApiClientDto {
         val createdAt: ZonedDateTime,
         val updatedAt: ZonedDateTime,
         val createdBy: Long?
-    ) {
-        companion object {
-            fun fromEntity(apiClient: ApiClient): Response {
-                return Response(
-                    id = apiClient.id!!,
-                    clientId = apiClient.clientId,
-                    name = apiClient.name,
-                    description = apiClient.description,
-                    permissions = apiClient.permissions,
-                    allowedIps = apiClient.allowedIps,
-                    rateLimit = apiClient.rateLimit,
-                    expiresAt = apiClient.expiresAt,
-                    lastUsedAt = apiClient.lastUsedAt,
-                    lastUsedIp = apiClient.lastUsedIp,
-                    active = apiClient.active,
-                    createdAt = apiClient.createdAt,
-                    updatedAt = apiClient.updatedAt,
-                    createdBy = apiClient.createdBy
-                )
-            }
-        }
-    }
+    )
 
     /**
      * Response object when creating or regenerating an API client,

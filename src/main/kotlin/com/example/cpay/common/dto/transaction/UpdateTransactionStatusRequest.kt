@@ -1,6 +1,6 @@
 package com.example.cpay.common.dto.transaction
 
-import com.example.cpay.model.transaction.TransactionStatus
+import com.example.cpay.common.dto.enums.TransactionStatus
 import jakarta.validation.constraints.NotNull
 
 data class UpdateTransactionStatusRequest(

@@ -24,6 +24,7 @@ repositories {
 dependencies {
     // Core Spring Boot (minimal)
     implementation("org.springframework.boot:spring-boot-starter")
+    implementation("org.springframework.boot:spring-boot-starter-web")
 
     // Kotlin support
     implementation("org.jetbrains.kotlin:kotlin-reflect")
@@ -35,6 +36,9 @@ dependencies {
 
     // Validation
     implementation("org.springframework.boot:spring-boot-starter-validation")
+
+    // OpenAPI/Swagger annotations for DTOs
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.3.0")
 
     // Logging
     implementation("io.github.microutils:kotlin-logging-jvm:3.0.5")

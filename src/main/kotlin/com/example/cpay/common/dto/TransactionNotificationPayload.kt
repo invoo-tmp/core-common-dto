@@ -1,7 +1,7 @@
 package com.example.cpay.common.dto
 
-import com.example.cpay.model.transaction.TransactionStatus
-import com.example.cpay.model.transaction.TransactionType
+import com.example.cpay.common.dto.enums.TransactionStatus
+import com.example.cpay.common.dto.enums.TransactionType
 import com.fasterxml.jackson.annotation.JsonInclude
 import java.math.BigDecimal
 import java.time.ZonedDateTime

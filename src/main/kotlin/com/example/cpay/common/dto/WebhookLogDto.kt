@@ -1,6 +1,6 @@
 package com.example.cpay.common.dto
 
-import com.example.cpay.model.transaction.WebhookLog
+// ENTITY_MAPPER: import com.example.cpay.model.transaction.WebhookLog
 import com.fasterxml.jackson.annotation.JsonInclude
 import java.time.ZonedDateTime
 
@@ -22,23 +22,4 @@ data class WebhookLogDto(
     val processingSuccess: Boolean,
     val processingMessage: String?,
     val createdAt: ZonedDateTime
-) {
-    companion object {
-        fun fromEntity(entity: WebhookLog): WebhookLogDto {
-            return WebhookLogDto(
-                id = entity.id,
-                providerName = entity.providerName,
-                transactionId = entity.transactionId,
-                status = entity.status,
-                externalId = entity.externalId,
-                payload = entity.payload,
-                payloadSummary = entity.payloadSummary,
-                errorCode = entity.errorCode,
-                errorMessage = entity.errorMessage,
-                processingSuccess = entity.processingSuccess,
-                processingMessage = entity.processingMessage,
-                createdAt = entity.createdAt
-            )
-        }
-    }
-}
+)

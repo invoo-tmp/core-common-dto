@@ -1,19 +1,19 @@
 package com.example.cpay.common.dto
 
 import com.example.cpay.common.dto.common.BillingInfo
-import com.example.cpay.model.Merchant
-import com.example.cpay.model.transaction.OutgoingHookLog
-import com.example.cpay.model.transaction.PaymentProvider
-import com.example.cpay.model.transaction.Transaction
-import com.example.cpay.model.transaction.TransactionProcessingType
-import com.example.cpay.model.transaction.TransactionStatus
-import com.example.cpay.model.transaction.TransactionType
-import com.example.cpay.model.transaction.WebhookLog
+// ENTITY_MAPPER: import com.example.cpay.model.Merchant
+// ENTITY_MAPPER: import com.example.cpay.model.transaction.OutgoingHookLog
+// ENTITY_MAPPER: import com.example.cpay.model.transaction.PaymentProvider
+// ENTITY_MAPPER: import com.example.cpay.model.transaction.Transaction
+import com.example.cpay.common.dto.enums.TransactionProcessingType
+import com.example.cpay.common.dto.enums.TransactionStatus
+import com.example.cpay.common.dto.enums.TransactionType
+// ENTITY_MAPPER: import com.example.cpay.model.transaction.WebhookLog
 import com.fasterxml.jackson.annotation.JsonInclude
 import io.swagger.v3.oas.annotations.media.Schema
 import jakarta.validation.Valid
 import jakarta.validation.constraints.*
-import org.springframework.data.domain.Page
+// ENTITY_MAPPER: import org.springframework.data.domain.Page
 import java.math.BigDecimal
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
@@ -233,7 +233,7 @@ class TransactionDto {
 
         @field:Valid
         @Schema(description = "Billing information for the transaction")
-        val billingInfo: com.example.cpay.dto.common.BillingInfo? = null,
+        val billingInfo: com.example.cpay.common.dto.common.BillingInfo? = null,
 
         @field:NotBlank(message = "Payment page theme is required")
         @field:Pattern(regexp = "^(light|dark|system)$", message = "Payment page theme must be 'light', 'dark', or 'system'")
@@ -249,7 +249,6 @@ class TransactionDto {
         @field:Pattern(regexp = "^(AUTO|MANUAL)$", message = "Processing type must be either AUTO or MANUAL")
         val processingType: String = "AUTO",
     )
-
 
     /**
      * Response DTO for a created transaction with payment details
@@ -508,184 +507,4 @@ class TransactionDto {
         @Schema(description = "Providers supporting this currency", example = "3")
         val providerCount: Int
     )
-    
-    companion object {
-        private val dateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME
-        
-        /**
-         * Convert Transaction to CreateResponse DTO
-         */
-        fun fromTransaction(
-            transaction: Transaction,
-            paymentId: String,
-            paymentUrlIframe: String,
-            paymentUrlRedirect: String,
-            expiresAt: String,
-            p2pTransferData: P2PTransferData? = null
-        ): CreateResponse {
-            return CreateResponse(
-                transactionId = transaction.transactionId,
-                paymentId = paymentId,
-                paymentUrlIframe = paymentUrlIframe,
-                paymentUrlRedirect = paymentUrlRedirect,
-                expiresAt = expiresAt,
-                amount = transaction.amount,
-                currency = transaction.currency,
-                status = transaction.status.name,
-                processingType = transaction.processingType.name,
-                p2pTransferData = p2pTransferData
-            )
-        }
-        
-        /**
-         * Convert Transaction entity to DetailedTransactionDto
-         */
-        fun toDetailedDto(
-            transaction: Transaction,
-            webhookLogs: List<WebhookLog>? = null,
-            outgoingHookLogs: List<OutgoingHookLog>? = null,
-            browserInfo: String? = null
-        ): DetailedTransactionDto {
-            return DetailedTransactionDto(
-                transactionId = transaction.transactionId,
-                externalId = transaction.externalId,
-                amount = transaction.amount,
-                requestedAmount = transaction.getRequestedAmount(),
-                currency = transaction.currency,
-                status = transaction.status,
-                type = transaction.type,
-                processingType = transaction.processingType,
-                description = transaction.description,
-                paymentMethod = transaction.paymentMethod,
-                cardLastFour = transaction.cardLastFour,
-                cardBrand = transaction.cardBrand,
-                errorCode = transaction.errorCode,
-                errorMessage = transaction.errorMessage,
-                customerEmail = transaction.customerEmail,
-                customerName = transaction.customerName,
-                customerId = transaction.customerId,
-                billingCountry = transaction.billingCountry,
-                paymentProvider = transaction.paymentProvider?.let { toPaymentProviderDto(it) },
-                merchant = toMerchantDto(transaction.merchant),
-                webhookLogs = webhookLogs?.map { toWebhookLogDto(it) },
-                outgoingHookLogs = outgoingHookLogs?.map { toOutgoingHookLogDto(it) },
-                createdAt = transaction.createdAt.format(dateTimeFormatter),
-                updatedAt = transaction.updatedAt.format(dateTimeFormatter),
-                completedAt = transaction.completedAt?.format(dateTimeFormatter),
-                browserFingerprint = transaction.browserFingerprint,
-                browserInfo = browserInfo
-            )
-        }
-        
-        /**
-         * Convert WebhookLog entity to WebhookLogDto
-         */
-        private fun toWebhookLogDto(webhookLog: WebhookLog): WebhookLogDto {
-            return WebhookLogDto(
-                id = webhookLog.id ?: 0,
-                providerName = webhookLog.providerName,
-                status = webhookLog.status,
-                externalId = webhookLog.externalId,
-                payloadSummary = webhookLog.payloadSummary,
-                errorCode = webhookLog.errorCode,
-                errorMessage = webhookLog.errorMessage,
-                processingSuccess = webhookLog.processingSuccess,
-                processingMessage = webhookLog.processingMessage,
-                createdAt = webhookLog.createdAt.format(dateTimeFormatter)
-            )
-        }
-        
-        /**
-         * Convert OutgoingHookLog entity to OutgoingHookLogDto
-         */
-        private fun toOutgoingHookLogDto(outgoingHookLog: OutgoingHookLog): OutgoingHookLogDto {
-            return OutgoingHookLogDto(
-                id = outgoingHookLog.id ?: 0,
-                hookUrl = outgoingHookLog.hookUrl,
-                statusSent = outgoingHookLog.statusSent.name,
-                payloadSummary = outgoingHookLog.payloadSummary,
-                attemptTimestamp = outgoingHookLog.attemptTimestamp.format(dateTimeFormatter),
-                responseStatusCode = outgoingHookLog.responseStatusCode,
-                responseBody = outgoingHookLog.responseBody,
-                success = outgoingHookLog.success,
-                retryCount = outgoingHookLog.retryCount,
-                nextRetryAt = outgoingHookLog.nextRetryAt?.format(dateTimeFormatter),
-                errorMessage = outgoingHookLog.errorMessage
-            )
-        }
-        
-        /**
-         * Convert Page<Transaction> to TransactionListResponse
-         */
-        fun toListResponse(
-            page: Page<Transaction>,
-            sort: String,
-            direction: String,
-            summary: TransactionListResponse.TransactionSummary? = null
-        ): TransactionListResponse {
-            return TransactionListResponse(
-                transactions = page.content.map { toDetailedDto(it) },
-                pageInfo = TransactionListResponse.PageInfo(
-                    page = page.number,
-                    size = page.size,
-                    totalElements = page.totalElements,
-                    totalPages = page.totalPages,
-                    first = page.isFirst,
-                    last = page.isLast,
-                    sort = sort,
-                    direction = direction
-                ),
-                summary = summary
-            )
-        }
-        
-        /**
-         * Convert Page<Transaction> to TransactionListResponse with detailed information
-         * This is used specifically for the deposit and withdrawal endpoints that include summary statistics
-         */
-        fun toDetailedListResponse(
-            page: Page<Transaction>,
-            sort: String,
-            direction: String,
-            summary: TransactionListResponse.TransactionSummary? = null,
-            error: String? = null
-        ): TransactionListResponse {
-            return TransactionListResponse(
-                transactions = page.content.map { toDetailedDto(it) },
-                pageInfo = TransactionListResponse.PageInfo(
-                    page = page.number,
-                    size = page.size,
-                    totalElements = page.totalElements,
-                    totalPages = page.totalPages,
-                    first = page.isFirst,
-                    last = page.isLast,
-                    sort = sort,
-                    direction = direction
-                ),
-                summary = summary,
-                error = error
-            )
-        }
-        
-        /**
-         * Convert PaymentProvider entity to DTO
-         */
-        private fun toPaymentProviderDto(provider: PaymentProvider): DetailedTransactionDto.PaymentProviderDto {
-            return DetailedTransactionDto.PaymentProviderDto(
-                id = provider.id ?: 0,
-                code = provider.code,
-                name = provider.name
-            )
-        }
-        
-        /**
-         * Convert Merchant entity to DTO
-         */
-        private fun toMerchantDto(merchant: Merchant): DetailedTransactionDto.MerchantDto {
-            return DetailedTransactionDto.MerchantDto(
-                id = merchant.id ?: 0,
-                name = merchant.name
-            )
-        }
-    }
 }

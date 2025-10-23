@@ -1,6 +1,6 @@
 package com.example.cpay.common.dto
 
-import com.example.cpay.model.transaction.TransactionStatus
+import com.example.cpay.common.dto.enums.TransactionStatus
 import java.math.BigDecimal
 import java.time.LocalDateTime
 

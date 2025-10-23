@@ -1,6 +1,6 @@
 package com.example.cpay.common.dto
 
-import com.example.cpay.model.transaction.PaymentProvider
+// ENTITY_MAPPER: import com.example.cpay.model.transaction.PaymentProvider
 import java.time.ZonedDateTime
 
 /**
@@ -49,37 +49,7 @@ data class PaymentProviderResponse(
     val type: String? = null,
     val createdAt: ZonedDateTime,
     val updatedAt: ZonedDateTime
-) {
-    companion object {
-        /**
-         * Convert a PaymentProvider entity to a response DTO
-         * 
-         * @param provider The PaymentProvider entity to convert
-         * @return The response DTO
-         */
-        fun fromEntity(provider: PaymentProvider): PaymentProviderResponse {
-            return PaymentProviderResponse(
-                id = provider.id ?: 0,
-                name = provider.name,
-                code = provider.code,
-                iconUrl = provider.iconUrl,
-                baseUrl = provider.baseUrl,
-                sandboxMode = provider.sandboxMode,
-                supportedCurrencies = provider.supportedCurrencies,
-                requiredInputFields = provider.getInputFields().map { PaymentInputFieldDto.fromModel(it) },
-                requiredInputFieldsDeposit = provider.getDepositInputFields().map { PaymentInputFieldDto.fromModel(it) },
-                transactionFeeModel = provider.transactionFeeModel,
-                apiVersion = provider.apiVersion,
-                active = provider.active,
-                supportsWithdrawal = provider.supportsWithdrawal,
-                supportsHostToHost = provider.supportsHostToHost,
-                type = provider.type.name.lowercase(),
-                createdAt = provider.createdAt,
-                updatedAt = provider.updatedAt
-            )
-        }
-    }
-}
+)
 
 /**
  * Simple DTO for payment provider in lists/selections
@@ -95,29 +65,4 @@ data class PaymentProviderSummary(
     val hasRequiredInputFields: Boolean,
     val hasDepositInputFields: Boolean,
     val supportsHostToHost: Boolean = false
-) {
-    companion object {
-        /**
-         * Convert a PaymentProvider entity to a summary DTO
-         * 
-         * @param provider The PaymentProvider entity to convert
-         * @return The summary DTO
-         */
-        fun fromEntity(provider: PaymentProvider): PaymentProviderSummary {
-            return PaymentProviderSummary(
-                id = provider.id ?: 0,
-                name = provider.name,
-                code = provider.code,
-                iconUrl = provider.iconUrl,
-                active = provider.active,
-                supportedCurrencies = provider.supportedCurrencies,
-                supportsWithdrawal = provider.supportsWithdrawal,
-                hasRequiredInputFields = provider.requiredInputFieldsConfig != null && 
-                                          provider.requiredInputFieldsConfig!!.isNotBlank(),
-                hasDepositInputFields = provider.requiredInputFieldsConfigDeposit != null && 
-                                        provider.requiredInputFieldsConfigDeposit!!.isNotBlank(),
-                supportsHostToHost = provider.supportsHostToHost
-            )
-        }
-    }
-}
+)

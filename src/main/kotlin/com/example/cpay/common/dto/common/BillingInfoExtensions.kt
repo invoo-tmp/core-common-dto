@@ -18,7 +18,7 @@ fun BillingInfo.validateForWithdrawal(): BillingInfo {
  * Creates a minimal BillingInfo with just address fields
  * Useful for transaction creation where only address is needed
  */
-fun BillingInfo.Companion.addressOnly(
+fun createAddressOnlyBillingInfo(
     address: String? = null,
     city: String? = null,
     state: String? = null,
@@ -37,7 +37,7 @@ fun BillingInfo.Companion.addressOnly(
 /**
  * Creates a BillingInfo for withdrawal with required fields
  */
-fun BillingInfo.Companion.forWithdrawal(
+fun createWithdrawalBillingInfo(
     email: String,
     name: String,
     address: String? = null,

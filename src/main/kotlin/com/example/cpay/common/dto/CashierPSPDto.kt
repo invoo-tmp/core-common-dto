@@ -1,6 +1,6 @@
 package com.example.cpay.common.dto
 
-import com.example.cpay.model.cashier.CardType
+import com.example.cpay.common.dto.enums.CardType
 import jakarta.validation.constraints.*
 import java.math.BigDecimal
 import java.time.LocalDateTime

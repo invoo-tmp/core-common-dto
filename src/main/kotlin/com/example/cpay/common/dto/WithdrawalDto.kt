@@ -1,9 +1,9 @@
 package com.example.cpay.common.dto
 
 import com.example.cpay.common.dto.common.BillingInfo
-import com.example.cpay.model.transaction.PaymentProvider
-import com.example.cpay.model.transaction.Transaction
-import com.example.cpay.model.transaction.TransactionStatus
+// ENTITY_MAPPER: import com.example.cpay.model.transaction.PaymentProvider
+// ENTITY_MAPPER: import com.example.cpay.model.transaction.Transaction
+import com.example.cpay.common.dto.enums.TransactionStatus
 import com.fasterxml.jackson.annotation.JsonInclude
 import io.swagger.v3.oas.annotations.media.Schema
 import jakarta.validation.Valid
@@ -215,113 +215,4 @@ class WithdrawalDto {
         val supportedWithdrawalMethods: List<String>? = null,
         val requiresVerification: Boolean = false
     )
-    
-    companion object {
-        /**
-         * Convert Transaction and available providers to WithdrawalResponseDto
-         */
-        fun fromTransaction(
-            transaction: Transaction,
-            availableProviders: List<PaymentProvider>? = null
-        ): WithdrawalResponseDto {
-            val formatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME
-            
-            return WithdrawalResponseDto(
-                transactionId = transaction.transactionId,
-                status = transaction.status.name,
-                amount = transaction.amount,
-                currency = transaction.currency,
-                createdAt = transaction.createdAt.format(formatter),
-                lastUpdated = transaction.updatedAt.format(formatter),
-                availableProviders = availableProviders?.map { mapProviderToInfo(it) },
-                selectedProvider = transaction.paymentProvider?.let { mapProviderToInfo(it) },
-                errorCode = transaction.errorCode,
-                errorMessage = transaction.errorMessage,
-                estimatedProcessingTime = getEstimatedProcessingTime(transaction),
-                estimatedFees = calculateEstimatedFees(transaction)
-            )
-        }
-        
-        /**
-         * Map PaymentProvider entity to ProviderInfo DTO
-         */
-        private fun mapProviderToInfo(provider: PaymentProvider): ProviderInfo {
-            return ProviderInfo(
-                id = provider.id ?: 0,
-                name = provider.name,
-                code = provider.code,
-                supportedCurrencies = provider.supportedCurrencies,
-                processingTimeDescription = getProcessingTimeDescription(provider),
-                feeDescription = getFeeDescription(provider),
-                supportedWithdrawalMethods = getSupportedWithdrawalMethods(provider),
-                requiresVerification = requiresVerification(provider)
-            )
-        }
-        
-        /**
-         * Get estimated processing time for a transaction
-         */
-        private fun getEstimatedProcessingTime(transaction: Transaction): String? {
-            // This would be based on the provider's configuration and transaction details
-            // Placeholder implementation
-            return when (transaction.status) {
-                TransactionStatus.WITHDRAWAL_INITIATED -> "1-3 business days"
-                TransactionStatus.PAYOUT_PROCESSING -> "24-48 hours"
-                else -> null
-            }
-        }
-        
-        /**
-         * Calculate estimated fees for a transaction
-         */
-        private fun calculateEstimatedFees(transaction: Transaction): BigDecimal? {
-            // Placeholder implementation
-            // In a real implementation, this would calculate based on provider fee structure
-            return BigDecimal("2.50")
-        }
-        
-        /**
-         * Get processing time description for a provider
-         */
-        private fun getProcessingTimeDescription(provider: PaymentProvider): String? {
-            // Placeholder implementation
-            return when (provider.code) {
-                "TKC_H2H" -> "1-3 business days"
-                "paypal" -> "Instant to 24 hours"
-                else -> "2-5 business days"
-            }
-        }
-        
-        /**
-         * Get fee description for a provider
-         */
-        private fun getFeeDescription(provider: PaymentProvider): String? {
-            // Placeholder implementation
-            return when (provider.code) {
-                "TKC_H2H" -> "2.9% + $0.30"
-                "paypal" -> "2.5% - 3.5%"
-                else -> "Varies by transaction amount"
-            }
-        }
-        
-        /**
-         * Get supported withdrawal methods for a provider
-         */
-        private fun getSupportedWithdrawalMethods(provider: PaymentProvider): List<String>? {
-            // Placeholder implementation
-            return when (provider.code) {
-                "TKC_H2H" -> listOf("card", "bank_transfer")
-                "paypal" -> listOf("paypal_balance", "bank_transfer", "card")
-                else -> listOf("bank_transfer")
-            }
-        }
-        
-        /**
-         * Check if a provider requires verification
-         */
-        private fun requiresVerification(provider: PaymentProvider): Boolean {
-            // Placeholder implementation
-            return provider.code != "test"
-        }
-    }
 }

@@ -1,7 +1,7 @@
 package com.example.cpay.common.dto
 
-import com.example.cpay.model.cashier.CustomerStatus
-import com.example.cpay.model.customer.*
+import com.example.cpay.common.dto.enums.CustomerStatus
+import com.example.cpay.common.dto.enums.*
 import com.fasterxml.jackson.databind.JsonNode
 import jakarta.validation.constraints.*
 import java.math.BigDecimal

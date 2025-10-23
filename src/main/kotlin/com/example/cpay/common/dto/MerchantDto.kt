@@ -1,8 +1,8 @@
 package com.example.cpay.common.dto
 
-import com.example.cpay.model.Merchant
-import com.example.cpay.model.MerchantStatus
-import com.example.cpay.model.VerificationStatus
+// ENTITY_MAPPER: import com.example.cpay.model.Merchant
+import com.example.cpay.common.dto.enums.MerchantStatus
+import com.example.cpay.common.dto.enums.VerificationStatus
 import java.math.BigDecimal
 import java.time.ZonedDateTime
 import java.util.UUID
@@ -40,48 +40,7 @@ data class MerchantDto(
     val brandingConfig: Map<String, Any>? = null,
     val createdAt: ZonedDateTime? = null,
     val updatedAt: ZonedDateTime? = null
-) {
-    companion object {
-        /**
-         * Convert a Merchant entity to MerchantDto
-         *
-         * @param merchant The merchant entity
-         * @return MerchantDto
-         */
-        fun fromEntity(merchant: Merchant): MerchantDto {
-            return MerchantDto(
-                id = merchant.id,
-                name = merchant.name,
-                merchantCode = merchant.merchantCode,
-                businessName = merchant.businessName,
-                legalName = merchant.legalName,
-                businessIdentifier = merchant.businessIdentifier,
-                contactEmail = merchant.contactEmail,
-                contactPhone = merchant.contactPhone,
-                address = merchant.address,
-                city = merchant.city,
-                stateProvince = merchant.stateProvince,
-                postalCode = merchant.postalCode,
-                country = merchant.country,
-                businessRegistrationNumber = merchant.businessRegistrationNumber,
-                taxId = merchant.taxId,
-                industry = merchant.industry,
-                monthlyVolumeEstimate = merchant.monthlyVolumeEstimate,
-                averageTransactionAmount = merchant.averageTransactionAmount,
-                website = merchant.website,
-                status = merchant.status,
-                verificationStatus = merchant.verificationStatus,
-                activeFlag = merchant.activeFlag,
-                fraudDetectionEnabled = merchant.fraudDetectionEnabled,
-                fraudDetectionSettings = merchant.fraudDetectionSettings,
-                metadata = merchant.metadata,
-                brandingConfig = merchant.brandingConfig,
-                createdAt = merchant.createdAt,
-                updatedAt = merchant.updatedAt
-            )
-        }
-    }
-}
+)
 
 /**
  * Response DTO for Merchant entity with additional information.
@@ -117,46 +76,4 @@ data class MerchantResponseDto(
     val brandingConfig: Map<String, Any>?,
     val createdAt: ZonedDateTime,
     val updatedAt: ZonedDateTime
-) {
-    companion object {
-        /**
-         * Convert a Merchant entity to MerchantResponseDto
-         *
-         * @param merchant The merchant entity
-         * @return MerchantResponseDto
-         */
-        fun fromEntity(merchant: Merchant): MerchantResponseDto {
-            return MerchantResponseDto(
-                id = merchant.id ?: throw IllegalArgumentException("Merchant ID cannot be null"),
-                name = merchant.name,
-                merchantCode = merchant.merchantCode ?: "MERCHANT_${merchant.id}",
-                merchantUuid = merchant.merchantUuid,
-                businessName = merchant.businessName,
-                legalName = merchant.legalName,
-                businessIdentifier = merchant.businessIdentifier,
-                contactEmail = merchant.contactEmail,
-                contactPhone = merchant.contactPhone,
-                address = merchant.address,
-                city = merchant.city,
-                stateProvince = merchant.stateProvince,
-                postalCode = merchant.postalCode,
-                country = merchant.country,
-                businessRegistrationNumber = merchant.businessRegistrationNumber,
-                taxId = merchant.taxId,
-                industry = merchant.industry,
-                monthlyVolumeEstimate = merchant.monthlyVolumeEstimate,
-                averageTransactionAmount = merchant.averageTransactionAmount,
-                website = merchant.website,
-                status = merchant.status,
-                verificationStatus = merchant.verificationStatus,
-                activeFlag = merchant.activeFlag,
-                fraudDetectionEnabled = merchant.fraudDetectionEnabled,
-                fraudDetectionSettings = merchant.fraudDetectionSettings,
-                metadata = merchant.metadata,
-                brandingConfig = merchant.brandingConfig,
-                createdAt = merchant.createdAt,
-                updatedAt = merchant.updatedAt
-            )
-        }
-    }
-}
+)

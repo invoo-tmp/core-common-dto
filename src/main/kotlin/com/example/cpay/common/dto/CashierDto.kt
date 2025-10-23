@@ -1,7 +1,7 @@
 package com.example.cpay.common.dto
 
 import com.example.cpay.common.dto.common.BillingInfo
-import com.example.cpay.model.transaction.PaymentProviderType
+import com.example.cpay.common.dto.enums.PaymentProviderType
 import com.fasterxml.jackson.databind.JsonNode
 import jakarta.validation.constraints.*
 import java.math.BigDecimal
@@ -50,7 +50,6 @@ data class CashierSessionInitiationRequest(
     @field:Pattern(regexp = "^[a-z]{2}(-[A-Z]{2})?$", message = "Language code must be in format 'xx' or 'xx-XX'")
     val languageCode: String = "en"
 )
-
 
 data class DepositRequest(
     @field:NotNull(message = "Amount is required")

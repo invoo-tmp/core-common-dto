@@ -118,24 +118,4 @@ data class BillingInfo(
             country?.let { put("country", it) }
         }
     }
-    
-    companion object {
-        /**
-         * Creates BillingInfo from a generic map (useful for dynamic forms)
-         */
-        fun fromMap(map: Map<String, String?>): BillingInfo {
-            return BillingInfo(
-                email = map["email"],
-                name = map["name"],
-                firstName = map["firstName"],
-                lastName = map["lastName"],
-                address = map["address"],
-                city = map["city"],
-                state = map["state"],
-                postalCode = map["postalCode"],
-                country = map["country"],
-                phone = map["phone"]
-            )
-        }
-    }
 }

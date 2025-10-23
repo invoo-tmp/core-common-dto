@@ -1,8 +1,8 @@
 package com.example.cpay.common.dto
 
-import com.example.cpay.model.transaction.TransactionProcessingType
-import com.example.cpay.model.transaction.TransactionStatus
-import com.example.cpay.model.transaction.TransactionType
+import com.example.cpay.common.dto.enums.TransactionProcessingType
+import com.example.cpay.common.dto.enums.TransactionStatus
+import com.example.cpay.common.dto.enums.TransactionType
 import io.swagger.v3.oas.annotations.media.Schema
 import jakarta.validation.constraints.*
 import org.springframework.format.annotation.DateTimeFormat
